@@ -48,6 +48,9 @@ Na novém účtu chyběla nainstalovaná aplikace Claude. Stačilo otevřít git
 **Cloudflare místo Pages založil Worker.**
 Cloudflare dnes statické weby nasazuje přes „Workers“. Web byl nasazený, ale bez zapnuté veřejné adresy („No URLs enabled“) a v adrese bylo jméno Cloudflare účtu. Pro ukázku bylo jednodušší **GitHub Pages**: všechno je na jednom místě a adresa obsahuje jméno GitHub účtu.
 
+**Galerie po nahrání „nelistovala“, každá fotka se otevřela zvlášť.**
+Na webu už byla nová verze, ale telefon si pamatoval starý soubor se skripty (cache) a galerie bez nového skriptu otevírala fotky jen jako obyčejné obrázky. Oprava: Claude za odkazy na styly a skripty přidal číslo verze (`main.js?v=2`). Prohlížeč pak pozná, že jde o nový soubor, a stáhne si ho. Poučení: **když po nahrání změna „nefunguje“, nejdřív obnov stránku a vyluč starou kopii v prohlížeči.**
+
 **Ukázka je ukázka.**
 Na každé stránce je nahoře pruh „Smyšlená ves – ukázkový web vytvořený s pomocí AI.“ a v patičce věta, že je všechno vymyšlené. Žádná skutečná jména, adresy ani telefony.
 
