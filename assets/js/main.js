@@ -57,6 +57,60 @@
     events.forEach(function (ev) { ev.hidden = ev !== (firstUpcoming || events[events.length - 1]); });
   }
 
+  /* ---- Plánek: klik na číslo ukáže kartu místa ---- */
+  var card = document.querySelector(".place-card");
+  var pins = document.querySelectorAll(".pin");
+  if (card && pins.length) {
+    var cardImg = card.querySelector("img");
+    var cardTitle = card.querySelector("h2");
+    var cardText = card.querySelector("p");
+
+    var selectPlace = function (id, scroll) {
+      var src = document.getElementById("misto-" + id);
+      if (!src) return;
+      var srcImg = src.querySelector("img");
+      cardImg.src = srcImg.currentSrc || srcImg.src;
+      cardImg.alt = "";
+      cardTitle.textContent = src.querySelector("h3").textContent.replace(/^\d+/, "").trim();
+      cardText.textContent = src.querySelector("p").textContent;
+      card.hidden = false;
+      pins.forEach(function (p) { p.classList.toggle("is-active", p.getAttribute("data-place") === id); });
+      /* Na mobilu je karta pod plánkem – posunout k ní */
+      if (scroll && window.innerWidth < 960) {
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    };
+
+    pins.forEach(function (p) {
+      p.addEventListener("click", function (e) {
+        e.preventDefault();
+        selectPlace(p.getAttribute("data-place"), true);
+      });
+    });
+    selectPlace(pins[0].getAttribute("data-place"), false);
+  }
+
+  /* ---- Kontaktní formulář: jen ukázka, nic neodesílá ---- */
+  var form = document.getElementById("kontakt-form");
+  var thanks = document.getElementById("kontakt-dekujeme");
+  if (form && thanks) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var name = form.elements.jmeno.value.trim().split(/\s+/)[0];
+      thanks.querySelector("[data-name]").textContent = name ? ", " + name : "";
+      form.hidden = true;
+      thanks.hidden = false;
+      thanks.focus();
+    });
+    thanks.querySelector("[data-again]").addEventListener("click", function () {
+      form.reset();
+      thanks.hidden = true;
+      form.hidden = false;
+      form.elements.jmeno.focus();
+    });
+  }
+
   /* ---- Galerie: prohlížení přes celou obrazovku ---- */
   var links = Array.prototype.slice.call(document.querySelectorAll(".gallery a"));
   if (!links.length) return;

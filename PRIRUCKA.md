@@ -62,9 +62,34 @@ Na každé stránce je nahoře pruh „Smyšlená ves – ukázkový web vytvoř
 - web si „vyfotila“ v telefonu i na počítači, ve světlém i tmavém režimu, našla chybu (na úvodu se místo jedné akce ukazovaly všechny) a opravila ji,
 - zapsala README s postupem.
 
-## 6. Co bude dál
+## 6. Části 2 a 3
 
-- [x] Část 1: kostra, úvod, aktuality, kalendář akcí, historie
-- [x] Část 2: galerie s prohlížením přes celou obrazovku a přejížděním prstem
-- [ ] Část 3: kreslený plánek vsi (SVG) a ukázkový kontaktní formulář
-- [ ] Závěrečný zápis: co je hotové a co by šlo dál
+| Krok | Co se dělo | Čas |
+|---|---|---|
+| Galerie | 10 fotek v mřížce, prohlížení přes celou obrazovku, šipky, klávesnice, přejetí prstem | ~5 min |
+| Oprava cache | Galerie na mobilu „nelistovala“ – viz zádrhele výše | ~2 min |
+| Plánek a kontakt | Kreslený plánek se 6 body, karta místa s fotkou, demo formulář s poděkováním | ~8 min |
+
+U plánku si Claude na simulovaném mobilu všiml, že čísla na plánku jsou na ťuknutí prstem moc malá, a na mobilu je zvětšil. To je přesně věc, kterou by člověk zjistil až v telefonu.
+
+## 7. Zápis do deníku – co je hotové a co by šlo dál
+
+**Hotovo (první verze), celkem zhruba 45 minut práce:**
+- 7 stránek: úvod, aktuality, kalendář akcí, galerie, historie, místa a plánek, kontakt,
+- tmavý režim, mobil i počítač, písma uložená u webu, žádné cizí služby, cookies ani analytika,
+- 10 fotek z Gemini ve formátu WebP a náhled pro sdílení na Facebooku,
+- web zveřejněný zdarma na GitHub Pages; každou změnu nahrává Claude přímo do repozitáře.
+
+**Co by šlo dál:**
+- **Aktuality a akce v jednom souboru** (třeba tabulka nebo JSON), aby je šlo přidávat bez sahání do HTML,
+- **vlastní doména**, např. `klaudov.aplikacedokapsy.cz`,
+- **stránka 404** ve stylu vsi („Tady v Klaudově nic není, vraťte se na náves“),
+- **anglická verze** pro ukázku, jak AI zvládá překlad celého webu,
+- **kontrola přístupnosti a rychlosti** (Lighthouse v Chrome) a zápis výsledků,
+- **skutečný formulář** přes službu typu Formspree – až u opravdového webu, ne u ukázky.
+
+**Hlavní poučení pro příručku:**
+1. Zadání napiš najednou a i s tím, co nechceš.
+2. Nech AI pracovat po částech a po každé části něco vyzkoušej sám, nejlépe na mobilu.
+3. Účty a přístupy (GitHub, hosting) připrav předem, jinak spolknou čtvrtinu času.
+4. Když změna na webu „nefunguje“, nejdřív vyluč starou kopii v prohlížeči.

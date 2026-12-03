@@ -11,7 +11,8 @@
 - tmavý režim (podle systému nebo tlačítkem),
 - dobře se ovládá na mobilu i na počítači.
 
-*Připravujeme:* kreslený plánek vsi a ukázkový kontaktní formulář.
+- kreslený plánek vsi (SVG, žádná skutečná mapa) se 6 rozklikávacími místy,
+- ukázkový kontaktní formulář, který nic neodesílá – jen poděkuje a řekne, že jde o demo.
 
 Web je **čistě statický**: jen HTML, CSS a trochu JavaScriptu. Nemá databázi, přihlašování, cookies ani analytiku a nevolá žádné cizí služby. Písma jsou uložená přímo u webu.
 

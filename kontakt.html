@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kontakt | Klaudov</title>
-  <meta name="description" content="Kontakt – ukázkový formulář webu smyšlené vsi Klaudov.">
+  <meta name="description" content="Ukázkový kontaktní formulář webu smyšlené vsi Klaudov. Nic se neodesílá.">
   <meta name="theme-color" content="#3e5c43">
   <meta property="og:title" content="Kontakt | Klaudov">
-  <meta property="og:description" content="Kontakt – ukázkový formulář webu smyšlené vsi Klaudov.">
+  <meta property="og:description" content="Ukázkový kontaktní formulář webu smyšlené vsi Klaudov. Nic se neodesílá.">
   <meta property="og:image" content="assets/img/og-klaudov.jpg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="cs_CZ">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
   <script>(function(){var t;try{t=localStorage.getItem("klaudov-theme")}catch(e){}if(!t){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
 </head>
 <body>
@@ -42,10 +42,48 @@
     <div class="wrap page-head">
       <span class="eyebrow">Napište nám</span>
       <h1>Kontakt</h1>
-      <p>Ukázkový kontaktní formulář.</p>
+      <p>Máte dotaz, fotku nebo nápad na akci? Napište nám.</p>
     </div>
-    <div class="wrap narrow">
-      <p class="placeholder">Tuto stránku doplníme v další části.</p>
+    <div class="wrap contact-layout">
+      <div>
+        <form class="form" id="kontakt-form" action="#" method="post">
+          <div class="field">
+            <label for="f-jmeno">Jméno</label>
+            <input id="f-jmeno" name="jmeno" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          </div>
+          <div class="field">
+            <label for="f-tema">Téma</label>
+            <select id="f-tema" name="tema">
+              <option>Dotaz</option>
+              <option>Akce ve vsi</option>
+              <option>Fotky do galerie</option>
+              <option>Něco jiného</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-zprava">Zpráva</label>
+            <textarea id="f-zprava" name="zprava" rows="6" required></textarea>
+          </div>
+          <button class="btn" type="submit">Odeslat zprávu</button>
+          <p class="form-note">Formulář je jen ukázka – nic se neodesílá ani neukládá.</p>
+        </form>
+        <div class="thanks" id="kontakt-dekujeme" tabindex="-1" hidden>
+          <h2>Děkujeme<span data-name></span>!</h2>
+          <p>Tohle je ale jen <strong>ukázkový web smyšlené vsi</strong> – vaše zpráva se nikam neodeslala ani neuložila.</p>
+          <p>Kdyby šlo o skutečný web, tady by zpráva dorazila na obecní e-mail.</p>
+          <button class="btn btn-soft" type="button" data-again>Napsat znovu</button>
+        </div>
+      </div>
+      <aside class="contact-aside">
+        <h2>Klaudov</h2>
+        <p>Malá ves na Vysočině, asi 150 obyvatel.</p>
+        <p>Klaudov je smyšlený. Proto tu nenajdete adresu, telefon ani e-mail – nic z toho neexistuje.</p>
+        <p><a class="more" href="akce.html">Co se chystá</a></p>
+      </aside>
     </div>
   </main>
 
@@ -70,6 +108,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=2" defer></script>
+  <script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>

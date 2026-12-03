@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Místa a plánek | Klaudov</title>
-  <meta name="description" content="Zajímavá místa a kreslený plánek smyšlené vsi Klaudov.">
+  <meta name="description" content="Kreslený plánek smyšlené vsi Klaudov s kaplí, mlýnem, lávkou, vyhlídkou a studánkou.">
   <meta name="theme-color" content="#3e5c43">
   <meta property="og:title" content="Místa a plánek | Klaudov">
-  <meta property="og:description" content="Zajímavá místa a kreslený plánek smyšlené vsi Klaudov.">
+  <meta property="og:description" content="Kreslený plánek smyšlené vsi Klaudov s kaplí, mlýnem, lávkou, vyhlídkou a studánkou.">
   <meta property="og:image" content="assets/img/og-klaudov.jpg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="cs_CZ">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
   <script>(function(){var t;try{t=localStorage.getItem("klaudov-theme")}catch(e){}if(!t){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
 </head>
 <body>
@@ -42,11 +42,144 @@
     <div class="wrap page-head">
       <span class="eyebrow">Kam se podívat</span>
       <h1>Místa a plánek</h1>
-      <p>Kaple, mlýn, vyhlídka a další zajímavá místa na kresleném plánku vsi.</p>
+      <p>Kreslený plánek vsi. Klikněte na číslo a dozvíte se, co na tom místě najdete.</p>
     </div>
-    <div class="wrap narrow">
-      <p class="placeholder">Tuto stránku doplníme v další části.</p>
+    <div class="wrap map-layout">
+      <div class="map-box">
+        <svg class="village-map" viewBox="0 0 800 520" role="img" aria-labelledby="map-title map-desc">
+          <title id="map-title">Kreslený plánek vsi Klaudov</title>
+          <desc id="map-desc">Ves leží na návsi kolem kaple a lípy. Jižně protéká říčka Klaudovka se mlýnem a lávkou, za ní je les se studánkou. Na severovýchodě je vyhlídka Na Skalce, na východě pole.</desc>
+          <rect class="m-bg" width="800" height="520"/>
+          <!-- lesy -->
+          <path class="m-forest" d="M0 0H800V60C720 90 690 40 610 70S520 40 470 62 360 50 300 72 160 50 90 80 30 70 0 86Z"/>
+          <path class="m-forest" d="M0 410C60 396 120 420 180 400S290 420 330 446 360 500 380 520H0Z"/>
+          <path class="m-forest" d="M640 520C660 480 720 470 760 440S800 420 800 420V520Z"/>
+          <circle class="m-tree" cx="40" cy="40" r="16"/><circle class="m-tree" cx="90" cy="30" r="14"/><circle class="m-tree" cx="140" cy="44" r="15"/><circle class="m-tree" cx="200" cy="28" r="16"/><circle class="m-tree" cx="260" cy="46" r="14"/><circle class="m-tree" cx="320" cy="30" r="15"/><circle class="m-tree" cx="380" cy="40" r="14"/><circle class="m-tree" cx="440" cy="26" r="15"/><circle class="m-tree" cx="500" cy="44" r="14"/><circle class="m-tree" cx="560" cy="30" r="16"/><circle class="m-tree" cx="720" cy="30" r="15"/><circle class="m-tree" cx="770" cy="48" r="14"/><circle class="m-tree" cx="30" cy="450" r="15"/><circle class="m-tree" cx="80" cy="480" r="16"/><circle class="m-tree" cx="130" cy="450" r="14"/><circle class="m-tree" cx="210" cy="470" r="15"/><circle class="m-tree" cx="260" cy="492" r="14"/><circle class="m-tree" cx="310" cy="480" r="15"/><circle class="m-tree" cx="40" cy="500" r="13"/><circle class="m-tree" cx="700" cy="490" r="14"/><circle class="m-tree" cx="760" cy="470" r="15"/>
+          <!-- pole -->
+          <path class="m-field" d="M560 112L800 96V160L566 182Z"/>
+          <path class="m-field m-field-2" d="M570 226L800 206V300L608 322Z"/>
+          <path class="m-furrow" d="M575 125L800 110M572 140L800 124M569 155L800 138M576 240L800 222M584 258L800 240M592 276L800 258M600 294L800 276"/>
+          <!-- Skalka -->
+          <g class="m-rock"><ellipse cx="640" cy="82" rx="20" ry="12"/><ellipse cx="672" cy="88" rx="16" ry="10"/><ellipse cx="692" cy="76" rx="12" ry="8"/></g>
+          <text class="m-label" x="700" y="112">Na Skalce</text>
+          <!-- reka -->
+          <path id="reka" class="m-river" d="M-10 360C110 336 190 378 300 356S500 316 620 360 760 418 810 396"/>
+          <text class="m-river-label"><textPath href="#reka" startOffset="62%">Klaudovka</textPath></text>
+          <!-- cesty -->
+          <path class="m-road" d="M-10 226C100 232 220 214 318 208M482 204C560 196 690 172 810 158"/>
+          <ellipse class="m-road" cx="400" cy="206" rx="92" ry="54"/>
+          <path class="m-path" d="M384 258C360 286 316 296 300 312M286 322C262 334 236 342 226 350M218 370C200 400 180 420 166 448"/>
+          <path class="m-path" d="M560 196C590 170 620 130 650 96"/>
+          <!-- naves -->
+          <ellipse class="m-green" cx="400" cy="206" rx="80" ry="44"/>
+          <text class="m-label m-label-soft" x="360" y="236">náves</text>
+          <g transform="translate(318 168) rotate(-18)"><rect class="m-wall" x="-13.0" y="-8.0" width="26" height="16" rx="1.5"/><rect class="m-roof" x="-13.0" y="-8.0" width="26" height="8.0" rx="1.5"/><line class="m-ridge" x1="-13.0" y1="0" x2="13.0" y2="0"/></g><g transform="translate(350 146) rotate(-10)"><rect class="m-wall" x="-13.0" y="-8.0" width="26" height="16" rx="1.5"/><rect class="m-roof" x="-13.0" y="-8.0" width="26" height="8.0" rx="1.5"/><line class="m-ridge" x1="-13.0" y1="0" x2="13.0" y2="0"/></g><g transform="translate(390 136) rotate(-3)"><rect class="m-wall" x="-14.0" y="-8.0" width="28" height="16" rx="1.5"/><rect class="m-roof" x="-14.0" y="-8.0" width="28" height="8.0" rx="1.5"/><line class="m-ridge" x1="-14.0" y1="0" x2="14.0" y2="0"/></g><g transform="translate(436 136) rotate(4)"><rect class="m-wall" x="-13.0" y="-8.0" width="26" height="16" rx="1.5"/><rect class="m-roof" x="-13.0" y="-8.0" width="26" height="8.0" rx="1.5"/><line class="m-ridge" x1="-13.0" y1="0" x2="13.0" y2="0"/></g><g transform="translate(478 148) rotate(12)"><rect class="m-wall" x="-13.0" y="-8.0" width="26" height="16" rx="1.5"/><rect class="m-roof" x="-13.0" y="-8.0" width="26" height="8.0" rx="1.5"/><line class="m-ridge" x1="-13.0" y1="0" x2="13.0" y2="0"/></g><g transform="translate(506 172) rotate(24)"><rect class="m-wall" x="-12.0" y="-7.5" width="24" height="15" rx="1.5"/><rect class="m-roof" x="-12.0" y="-7.5" width="24" height="7.5" rx="1.5"/><line class="m-ridge" x1="-12.0" y1="0" x2="12.0" y2="0"/></g><g transform="translate(316 238) rotate(16)"><rect class="m-wall" x="-13.0" y="-8.0" width="26" height="16" rx="1.5"/><rect class="m-roof" x="-13.0" y="-8.0" width="26" height="8.0" rx="1.5"/><line class="m-ridge" x1="-13.0" y1="0" x2="13.0" y2="0"/></g><g transform="translate(350 262) rotate(8)"><rect class="m-wall" x="-13.0" y="-8.0" width="26" height="16" rx="1.5"/><rect class="m-roof" x="-13.0" y="-8.0" width="26" height="8.0" rx="1.5"/><line class="m-ridge" x1="-13.0" y1="0" x2="13.0" y2="0"/></g><g transform="translate(395 272) rotate(0)"><rect class="m-wall" x="-14.0" y="-8.0" width="28" height="16" rx="1.5"/><rect class="m-roof" x="-14.0" y="-8.0" width="28" height="8.0" rx="1.5"/><line class="m-ridge" x1="-14.0" y1="0" x2="14.0" y2="0"/></g><g transform="translate(442 270) rotate(-6)"><rect class="m-wall" x="-13.0" y="-8.0" width="26" height="16" rx="1.5"/><rect class="m-roof" x="-13.0" y="-8.0" width="26" height="8.0" rx="1.5"/><line class="m-ridge" x1="-13.0" y1="0" x2="13.0" y2="0"/></g><g transform="translate(484 256) rotate(-14)"><rect class="m-wall" x="-13.0" y="-8.0" width="26" height="16" rx="1.5"/><rect class="m-roof" x="-13.0" y="-8.0" width="26" height="8.0" rx="1.5"/><line class="m-ridge" x1="-13.0" y1="0" x2="13.0" y2="0"/></g><g transform="translate(512 232) rotate(-24)"><rect class="m-wall" x="-12.0" y="-7.5" width="24" height="15" rx="1.5"/><rect class="m-roof" x="-12.0" y="-7.5" width="24" height="7.5" rx="1.5"/><line class="m-ridge" x1="-12.0" y1="0" x2="12.0" y2="0"/></g><g transform="translate(560 198) rotate(-6)"><rect class="m-wall" x="-11.0" y="-7.0" width="22" height="14" rx="1.5"/><rect class="m-roof" x="-11.0" y="-7.0" width="22" height="7.0" rx="1.5"/><line class="m-ridge" x1="-11.0" y1="0" x2="11.0" y2="0"/></g><g transform="translate(600 192) rotate(-4)"><rect class="m-wall" x="-11.0" y="-7.0" width="22" height="14" rx="1.5"/><rect class="m-roof" x="-11.0" y="-7.0" width="22" height="7.0" rx="1.5"/><line class="m-ridge" x1="-11.0" y1="0" x2="11.0" y2="0"/></g><g transform="translate(250 222) rotate(6)"><rect class="m-wall" x="-11.0" y="-7.0" width="22" height="14" rx="1.5"/><rect class="m-roof" x="-11.0" y="-7.0" width="22" height="7.0" rx="1.5"/><line class="m-ridge" x1="-11.0" y1="0" x2="11.0" y2="0"/></g>
+          <!-- kaple -->
+          <g class="m-chapel"><rect class="m-wall-white" x="391" y="190" width="18" height="24" rx="1"/><path class="m-tower" d="M395 190V180L400 170L405 180V190Z"/></g>
+          <!-- lipa a kriz -->
+          <circle class="m-linden" cx="440" cy="198" r="14"/>
+          <path class="m-cross" d="M456 212V224M452 216H460"/>
+          <!-- mlyn -->
+          <g transform="translate(290 334) rotate(-8)"><rect class="m-wall-white" x="-16" y="-11" width="32" height="22" rx="1.5"/><rect class="m-roof" x="-16" y="-11" width="32" height="11" rx="1.5"/></g>
+          <circle class="m-wheel" cx="310" cy="346" r="6"/>
+          <!-- lavka -->
+          <rect class="m-bridge" x="214" y="346" width="10" height="30" rx="2" transform="rotate(-14 219 361)"/>
+          <!-- studanka -->
+          <path class="m-well" d="M150 466L160 456 170 466ZM153 466H167V474H153Z"/>
+          <!-- sever -->
+          <g class="m-compass" transform="translate(740 470)"><path d="M0 -22L7 0H-7Z"/><text x="0" y="16">S</text></g>
+          <!-- body -->
+          <a class="pin" href="#misto-kaple" data-place="kaple" aria-label="1. Kaple Panny Marie Sněžné">
+            <circle class="pin-ring" cx="400" cy="160" r="17"/>
+            <circle class="pin-dot" cx="400" cy="160" r="13"/>
+            <text class="pin-num" x="400" y="165">1</text>
+          </a>
+          <a class="pin" href="#misto-lipa" data-place="lipa" aria-label="2. Lípa a kamenný kříž">
+            <circle class="pin-ring" cx="456" cy="166" r="17"/>
+            <circle class="pin-dot" cx="456" cy="166" r="13"/>
+            <text class="pin-num" x="456" y="171">2</text>
+          </a>
+          <a class="pin" href="#misto-mlyn" data-place="mlyn" aria-label="3. Mlýn na Klaudovce">
+            <circle class="pin-ring" cx="292" cy="300" r="17"/>
+            <circle class="pin-dot" cx="292" cy="300" r="13"/>
+            <text class="pin-num" x="292" y="305">3</text>
+          </a>
+          <a class="pin" href="#misto-lavka" data-place="lavka" aria-label="4. Lávka přes Klaudovku">
+            <circle class="pin-ring" cx="214" cy="352" r="17"/>
+            <circle class="pin-dot" cx="214" cy="352" r="13"/>
+            <text class="pin-num" x="214" y="357">4</text>
+          </a>
+          <a class="pin" href="#misto-vyhlidka" data-place="vyhlidka" aria-label="5. Vyhlídka Na Skalce">
+            <circle class="pin-ring" cx="664" cy="58" r="17"/>
+            <circle class="pin-dot" cx="664" cy="58" r="13"/>
+            <text class="pin-num" x="664" y="63">5</text>
+          </a>
+          <a class="pin" href="#misto-studanka" data-place="studanka" aria-label="6. Studánka v lese">
+            <circle class="pin-ring" cx="160" cy="444" r="17"/>
+            <circle class="pin-dot" cx="160" cy="444" r="13"/>
+            <text class="pin-num" x="160" y="449">6</text>
+          </a>
+        </svg>
+        <p class="map-note">Plánek je kreslený a smyšlený, nejde o skutečnou mapu.</p>
+      </div>
+      <aside class="place-card" aria-live="polite" hidden>
+        <img src="" alt="" width="800" height="533">
+        <div>
+          <h2></h2>
+          <p></p>
+        </div>
+      </aside>
     </div>
+
+    <section class="section" aria-labelledby="h-mista">
+      <div class="wrap">
+        <h2 id="h-mista">Všechna místa</h2>
+        <div class="places">
+        <article class="place" id="misto-kaple">
+          <img src="assets/img/02-kaple-jaro-1600.webp" srcset="assets/img/02-kaple-jaro-800.webp 800w, assets/img/02-kaple-jaro-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" width="1600" height="1073" alt="" loading="lazy" decoding="async">
+          <div>
+            <h3><span class="place-num">1</span>Kaple Panny Marie Sněžné</h3>
+            <p>Barokní kaple z roku 1716 se šindelovou zvoničkou. Postavili ji obyvatelé po morové ráně. Otevírá se o pouti v srpnu a na Štědrý den, jinak ji můžete obdivovat zvenku.</p>
+          </div>
+        </article>
+        <article class="place" id="misto-lipa">
+          <img src="assets/img/06-naves-snih-1600.webp" srcset="assets/img/06-naves-snih-800.webp 800w, assets/img/06-naves-snih-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" width="1600" height="1073" alt="" loading="lazy" decoding="async">
+          <div>
+            <h3><span class="place-num">2</span>Lípa a kamenný kříž</h3>
+            <p>Stará lípa na návsi je prý stejně stará jako kaple – obvod kmene má přes pět metrů. Kamenný kříž vedle ní stojí od roku 1862. Pod lípou jsou lavičky, nejlepší místo na odpočinek.</p>
+          </div>
+        </article>
+        <article class="place" id="misto-mlyn">
+          <img src="assets/img/03-mlyn-1600.webp" srcset="assets/img/03-mlyn-800.webp 800w, assets/img/03-mlyn-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" width="1600" height="1073" alt="" loading="lazy" decoding="async">
+          <div>
+            <h3><span class="place-num">3</span>Mlýn na Klaudovce</h3>
+            <p>Vodní mlýn z roku 1834 s dřevěným kolem. Mlel obilí až do roku 1951. Je v soukromých rukou, ale z cesty k lávce je na něj krásný pohled.</p>
+          </div>
+        </article>
+        <article class="place" id="misto-lavka">
+          <img src="assets/img/07-lavka-1600.webp" srcset="assets/img/07-lavka-800.webp 800w, assets/img/07-lavka-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" width="1600" height="1073" alt="" loading="lazy" decoding="async">
+          <div>
+            <h3><span class="place-num">4</span>Lávka přes Klaudovku</h3>
+            <p>Dřevěná lávka pod mlýnem, letos v listopadu opravená hasiči a sousedy. Vede přes říčku k lesní cestě a ke studánce.</p>
+          </div>
+        </article>
+        <article class="place" id="misto-vyhlidka">
+          <img src="assets/img/05-vyhlidka-1600.webp" srcset="assets/img/05-vyhlidka-800.webp 800w, assets/img/05-vyhlidka-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" width="1600" height="1073" alt="" loading="lazy" decoding="async">
+          <div>
+            <h3><span class="place-num">5</span>Vyhlídka Na Skalce</h3>
+            <p>Žulové balvany na kopci nad vsí s lavičkou z roku 2019. Je odsud vidět celý Klaudov i lesy kolem. Z návsi asi 20 minut pěšky po polní cestě.</p>
+          </div>
+        </article>
+        <article class="place" id="misto-studanka">
+          <img src="assets/img/08-studanka-1600.webp" srcset="assets/img/08-studanka-800.webp 800w, assets/img/08-studanka-1600.webp 1600w" sizes="(min-width: 48rem) 33vw, 100vw" width="1600" height="1073" alt="" loading="lazy" decoding="async">
+          <div>
+            <h3><span class="place-num">6</span>Studánka v lese</h3>
+            <p>Malá studánka obložená kameny pod šindelovou stříškou. Voda se pravidelně nekontroluje, takže ji pít nedoporučujeme – ale na osvěžení rukou v létě je ideální.</p>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -70,6 +203,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=2" defer></script>
+  <script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>
