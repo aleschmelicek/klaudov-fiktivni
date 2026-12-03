@@ -7,10 +7,11 @@
 - úvodní stránku s velkou fotkou, aktualitami a nejbližší akcí,
 - aktuality a kalendář akcí (proběhlé akce se samy označí),
 - historii vsi s časovou osou,
+- fotogalerii s prohlížením přes celou obrazovku (šipky, klávesnice, na mobilu přejetí prstem),
 - tmavý režim (podle systému nebo tlačítkem),
 - dobře se ovládá na mobilu i na počítači.
 
-*Připravujeme:* fotogalerii, kreslený plánek vsi a ukázkový kontaktní formulář.
+*Připravujeme:* kreslený plánek vsi a ukázkový kontaktní formulář.
 
 Web je **čistě statický**: jen HTML, CSS a trochu JavaScriptu. Nemá databázi, přihlašování, cookies ani analytiku a nevolá žádné cizí služby. Písma jsou uložená přímo u webu.
 
@@ -19,6 +20,7 @@ Web je **čistě statický**: jen HTML, CSS a trochu JavaScriptu. Nemá databáz
 ```
 index.html, aktuality.html, akce.html, galerie.html,
 historie.html, mista.html, kontakt.html   – stránky
+PRIRUCKA.md                                 – zápis, jak web vznikal (do příručky vibecodingu)
 favicon.svg                                 – ikonka v záložce
 assets/css/style.css                        – vzhled (barvy, písmo, tmavý režim)
 assets/js/main.js                           – menu, tmavý režim, kalendář
