@@ -74,7 +74,7 @@ U plánku si Claude na simulovaném mobilu všiml, že čísla na plánku jsou n
 
 ## 7. Zápis do deníku – co je hotové a co by šlo dál
 
-**Hotovo (první verze), celkem zhruba 45 minut práce:**
+**Hotovo (první verze):**
 - 7 stránek: úvod, aktuality, kalendář akcí, galerie, historie, místa a plánek, kontakt,
 - tmavý režim, mobil i počítač, písma uložená u webu, žádné cizí služby, cookies ani analytika,
 - 10 fotek z Gemini ve formátu WebP a náhled pro sdílení na Facebooku,
@@ -93,3 +93,78 @@ U plánku si Claude na simulovaném mobilu všiml, že čísla na plánku jsou n
 2. Nech AI pracovat po částech a po každé části něco vyzkoušej sám, nejlépe na mobilu.
 3. Účty a přístupy (GitHub, hosting) připrav předem, jinak spolknou čtvrtinu času.
 4. Když změna na webu „nefunguje“, nejdřív vyluč starou kopii v prohlížeči.
+
+## 8. Závěr
+
+| | |
+|---|---|
+| Začátek | 3. 12. 2026, 16:05 – první zpráva se zadáním |
+| Web poprvé na internetu | 16:38 |
+| Konec | 16:50 – hotové všechny tři části i zápis |
+| **Celkový čas** | **45 minut** (bez odbočky do Cloudflare asi 40) |
+| Napsaný kód | 0 řádků – všechno napsal Claude |
+| Moje práce | zadání, výběr názvu, vygenerování 10 fotek, založení GitHubu, 3 kliknutí v nastavení, testování na mobilu |
+| Náklady | 0 Kč (Claude a Gemini v rámci předplatného, GitHub Pages zdarma) |
+
+Za 45 minut vznikl web, který by dřív znamenal objednávku u webaře. Neumím programovat a nemusel jsem. Musel jsem ale vědět, **co chci**, říct to najednou, **kontrolovat výsledek** po každém kroku a připravit účty, kam AI sama nedosáhne. To je podle mě jádro vibecodingu.
+
+---
+
+## Příloha: původní zadání
+
+Tohle je první zpráva, kterou celý projekt začal. Můžeš ji použít jako šablonu pro vlastní web.
+
+```
+Ahoj! Nejsem programátor. Chci s tvou pomocí udělat ukázkový web
+vymyšlené české vesnice. Bude to příklad do mé příručky vibecodingu
+a ukázka na Facebook. Tykej mi, piš česky a vysvětluj jednoduše.
+
+O PROJEKTU
+- Vesnice je smyšlená. Název navrhni (3 možnosti, česky znějící,
+  nesmí existovat skutečná obec stejného jména) nebo použiju: [název]
+- Malá ves kolem 150 obyvatel, Vysočina, řeka, kaple, náves, lesy.
+  Vymysli krátkou, uvěřitelnou historii (bez skutečných osob a rodů).
+- Na každé stránce nenápadně, ale jasně: „Smyšlená ves – ukázkový web
+  vytvořený s pomocí AI.“ Žádná skutečná jména, adresy, telefony.
+
+CO MÁ WEB UMĚT (první verze)
+- Úvodní velká fotka s názvem vsi a jednou větou o ní.
+- Aktuality (3 vymyšlené zprávy) a kalendář akcí (4 akce během roku).
+- Jedna fotogalerie (8–10 fotek) s prohlížením přes celou obrazovku,
+  na mobilu přejetím prstem.
+- Historie a zajímavá místa (kaple, mlýn, vyhlídka…).
+- Kreslený plánek vsi jako SVG (žádná skutečná mapa), body
+  zajímavých míst jde rozkliknout.
+- Kontaktní formulář. Je to ukázka, takže nic neodesílá: po odeslání
+  ukáže poděkování a větu, že jde o demo.
+- Patička: smyšlená ves, vytvořeno s AI, rok.
+- NECHCI: SMS, správu s přihlášením, databázi, cookie lištu, analytiku.
+
+VZHLED
+- Klidný, venkovský, moderní: přírodní barvy, hodně vzduchu, čitelné
+  písmo, žádné přeplácání a žádné „AI“ efekty.
+- Nejdřív mobil, pak počítač. Funguje i tmavý režim.
+- Písma uložená přímo u webu, žádné cizí služby.
+
+FOTKY
+Obrázky generovat neumíš, tak mi napiš zadání (prompty) pro generátor
+obrázků: úvodní fotka + 8–10 fotek do galerie. Styl: realistická
+fotografie, přirozené světlo, různá roční období, stejná ves
+(stejná kaple, stejné domy), žádní lidé v detailu, žádné texty
+ani loga. Řekni mi i rozměry a jak je pojmenovat.
+
+TECHNIKA
+- Jen statický web, který nahraju do veřejného repozitáře na GitHubu
+  a zveřejním přes Cloudflare Pages (případně GitHub Pages).
+  Připrav i README s popisem projektu a postup krok za krokem.
+
+JAK BUDEME PRACOVAT
+1. Nejdřív návrh: názvy vsi, krátká historie, seznam stránek a texty
+   k fotkám. Počkej na moje OK.
+2. Pak prompty na fotky. Já je vygeneruju a nahraju ti je.
+3. Pak hotový web po částech. Po každé části něco vyzkouším.
+4. Vždy posílej kompletní soubory, ne kousky kódu.
+5. Na konci krátký zápis do deníku: co je hotové a co by šlo dál.
+
+Začni otázkami, které potřebuješ, a pak návrhem.
+```
