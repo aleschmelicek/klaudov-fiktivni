@@ -30,27 +30,19 @@ assets/img/                                 – fotky ve formátu WebP
 
 Stáhni repozitář (**Code → Download ZIP**), rozbal ho a dvakrát klikni na `index.html`. Web se otevře v prohlížeči.
 
-## Jak web zveřejnit (GitHub + Cloudflare Pages)
+## Jak web zveřejnit (GitHub Pages)
 
-### 1. Kód na GitHubu
-Kód je v repozitáři [aleschmelicek/klaudov-fiktivni](https://github.com/aleschmelicek/klaudov-fiktivni). Nahrává ho tam přímo Claude, ručně se nic kopírovat nemusí.
+Web běží na adrese **https://aleschmelicek.github.io/klaudov-fiktivni/**.
 
-Kdo si chce udělat vlastní kopii: vpravo nahoře klikne na **Fork**, nebo stáhne ZIP (**Code → Download ZIP**) a obsah nahraje do svého repozitáře přes **Add file → Upload files**.
+Jak se to nastavuje:
+1. V repozitáři otevři **Settings → Pages**.
+2. U **Source** zvol **Deploy from a branch**.
+3. Vyber branch **main** a složku **/ (root)**, pak klikni na **Save**.
+4. Za minutu nebo dvě je web venku. Adresa se ukáže nahoře na stejné stránce.
 
-### 2. Zveřejnění přes Cloudflare Pages
-1. Přihlas se na [dash.cloudflare.com](https://dash.cloudflare.com).
-2. V levém menu otevři **Workers & Pages** a zvol **Create → Pages → Connect to Git**.
-3. Propoj svůj GitHub účet a vyber repozitář `klaudov-fiktivni`.
-4. V nastavení buildu:
-   - **Framework preset:** `None`
-   - **Build command:** nech prázdné
-   - **Build output directory:** `/`
-5. Klikni na **Save and Deploy**. Za chvíli bude web na adrese typu `https://klaudov-fiktivni.pages.dev`. Název projektu (a tím i adresu) si můžeš před nasazením změnit, třeba na `klaudov`.
+Soubor `.nojekyll` říká GitHubu, ať web zobrazí přesně tak, jak je, a nic na něm neupravuje.
 
-Názvy tlačítek v Cloudflare se občas mění. Kdyby něco nesedělo, hledej volbu typu „Pages“ a „Import from Git“.
-
-### 3. Úpravy
-Každá změna nahraná do repozitáře se do minuty sama objeví na webu – Cloudflare si ji vezme z GitHubu.
+Každá změna nahraná do větve `main` se na webu sama objeví do pár minut.
 
 ## Licence
 
