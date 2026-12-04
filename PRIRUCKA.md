@@ -1,5 +1,7 @@
 # Příručka vibecodingu – ukázka: web smyšlené vsi Klaudov
 
+**Vytvořeno pomocí:** Claude Opus 5.5 – kód · Google Gemini – ilustrační fotografie
+
 Tohle je skutečný záznam toho, jak vznikal tento web. Autor neumí programovat. Kód, texty a postup připravil Claude (AI), fotky vygeneroval Google Gemini a člověk rozhodoval, testoval a klikal tam, kam AI nedosáhne.
 
 ---
@@ -104,7 +106,17 @@ U plánku si Claude na simulovaném mobilu všiml, že čísla na plánku jsou n
 | **Celkový čas** | **45 minut** (bez odbočky do Cloudflare asi 40) |
 | Napsaný kód | 0 řádků – všechno napsal Claude |
 | Moje práce | zadání, výběr názvu, vygenerování 10 fotek, založení GitHubu, 3 kliknutí v nastavení, testování na mobilu |
-| Náklady | 0 Kč (Claude a Gemini v rámci předplatného, GitHub Pages zdarma) |
+| Náklady | Jde to i za 0 Kč – viz „Jde to zadarmo?“ níže |
+
+### Jde to zadarmo?
+
+**Ano.** Claude i Gemini mají bezplatné verze a GitHub Pages je zdarma. Háček je v limitech: AI v bezplatné verzi zpracuje jen omezené množství textu (tzv. **tokenů**), a když dojdou, musíš chvíli počkat na obnovení.
+
+V praxi to znamená:
+- **Zdarma:** stejný web zvládneš, jen ho nejspíš rozložíš do více dní a práce se občas zastaví na limitu. Hodí se psát zadání stručně a pracovat po menších částech.
+- **S předplatným:** limity jsou mnohem větší, takže celý web vznikne v jednom zátahu, jako tady za 45 minut.
+
+Pro první pokus klidně začni zdarma. Předplatné dává smysl, až tě to chytne.
 
 Za 45 minut vznikl web, který by dřív znamenal objednávku u webaře. Neumím programovat a nemusel jsem. Musel jsem ale vědět, **co chci**, říct to najednou, **kontrolovat výsledek** po každém kroku a připravit účty, kam AI sama nedosáhne. To je podle mě jádro vibecodingu.
 
