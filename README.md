@@ -2,7 +2,7 @@
 
 **Klaudov je smyšlená ves.** Tento web je ukázka vytvořená s pomocí AI (vibecoding) do příručky a pro Facebook. Všechna jména, místa, události i fotografie jsou vymyšlené. 
 
-**Vytvořeno pomocí:** Claude Opus 5.5 – kód · Google Gemini – ilustrační fotografie
+**Připravil:** Aleš Chmelíček s pomocí AI – Claude Opus 5.5 (kód) · Google Gemini (ilustrační fotografie)
 
 ## 📄 Příručka ke stažení
 
