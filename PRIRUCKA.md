@@ -56,6 +56,9 @@ Na webu už byla nová verze, ale telefon si pamatoval starý soubor se skripty 
 **Na Full HD monitoru byla fotka v galerii useknutá.**
 Na velkém monitoru 2560×1440 bylo všechno v pořádku, ale na Full HD monitoru se fotka přes celou obrazovku nevešla na výšku a spodek chyběl. Claude pak velikost fotky počítal přímo z výšky okna a vyzkoušel ji na čtyřech velikostech obrazovky. Ověřeno i ručně: Full HD a 2560×1440, se zvětšením 100 % i 125 %. Poučení: **testuj na více zařízeních** – co sedí na jednom monitoru, nemusí sedět na jiném.
 
+**Na mobilu byla galerie jen „naoko“.**
+Na telefonu na šířku byla fotka malá, kolem velké černé okraje a tlačítka. Po screenshotu z mobilu Claude prohlížení fotek předělal: opravdu přes celou obrazovku, přiblížení dvěma prsty nebo dvojitým ťuknutím, listování, při kterém fotka jede za prstem, zavření stažením dolů nebo tlačítkem Zpět a ťuknutím se schovají lišty. Poučení: **screenshot z mobilu řekne AI víc než dlouhý popis.**
+
 **Ukázka je ukázka.**
 Na každé stránce je nahoře pruh „Smyšlená ves – ukázkový web vytvořený s pomocí AI.“ a v patičce věta, že je všechno vymyšlené. Žádná skutečná jména, adresy ani telefony.
 

@@ -9,7 +9,7 @@
 - úvodní stránku s velkou fotkou, aktualitami a nejbližší akcí,
 - aktuality a kalendář akcí (proběhlé akce se samy označí),
 - historii vsi s časovou osou,
-- fotogalerii s prohlížením přes celou obrazovku (šipky, klávesnice, na mobilu přejetí prstem),
+- fotogalerii s prohlížením přes celou obrazovku (na mobilu přejetí prstem, přiblížení dvěma prsty, stažení dolů; na počítači šipky, klávesnice a kolečko myši),
 - tmavý režim (podle systému nebo tlačítkem),
 - dobře se ovládá na mobilu i na počítači.
 
