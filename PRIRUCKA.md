@@ -91,7 +91,7 @@ Druhý den jsem web proklikal na dalších zařízeních a dal Claudovi zpětnou
 | Full HD | Fotka v galerii useknutá na menším monitoru – viz zádrhele výše | ~3 min |
 | Náhled na Facebook | Plná adresa obrázku, aby se u odkazu ukázala fotka návsi | ~2 min |
 | Galerie na mobilu | Celá obrazovka, přiblížení dvěma prsty, listování prstem, stažení dolů | ~6 min |
-| **Celkem** | | **~15 min čisté práce** (s mým testováním a kávou asi 35 min) |
+| **Celkem** | | **~15 min čisté práce** (i s mým testováním asi 35 min) |
 
 > **Tip:** Než odkaz sdílíš na Facebooku, vlož ho do [Facebook Sharing Debuggeru](https://developers.facebook.com/tools/debug/). Uvidíš, jak bude náhled vypadat, a tlačítkem **Scrape Again** donutíš Facebook načíst novou verzi.
 
