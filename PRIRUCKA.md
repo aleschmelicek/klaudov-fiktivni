@@ -143,7 +143,7 @@ Co se během projektu osvědčilo:
 
 ### Jde to zadarmo?
 
-**Ano.** Claude i Gemini mají bezplatné verze a GitHub Pages je zdarma. Háček je v limitech: AI v bezplatné verzi zpracuje jen omezené množství textu (tzv. **tokenů**), a když dojdou, musíš chvíli počkat na obnovení.
+**Ano.** Claude i Gemini mají bezplatné verze a GitHub Pages je zdarma. Háček je v limitech: AI v bezplatné verzi zpracuje jen omezené množství textu (tzv. **tokenů**, zjednodušeně kousků textu), a když dojdou, musíš chvíli počkat na obnovení. Bezplatná verze navíc nemusí mít všechny funkce.
 
 V praxi to znamená:
 - **Zdarma:** stejný web zvládneš, jen ho nejspíš rozložíš do více dní a práce se občas zastaví na limitu. Hodí se psát zadání stručně a pracovat po menších částech.
