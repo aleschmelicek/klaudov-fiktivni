@@ -4,6 +4,12 @@
 
 **Vytvořeno pomocí:** Claude Opus 5.5 – kód · Google Gemini – ilustrační fotografie
 
+## 📄 Příručka ke stažení
+
+**[Vibecoding pro začátečníky (PDF, 5 stran)](Vibecoding-pro-zacatecniky.pdf)** – jak si s AI udělat vlastní aplikaci nebo web, i když neumíš programovat. Obsahuje šablonu prvního zadání, dobré návyky, postup pro web, co otestovat a na poslední straně tuhle ukázku: web vesnice za 45 minut.
+
+Podrobný zápis, jak Klaudov vznikal, je v [PRIRUCKA.md](PRIRUCKA.md).
+
 ## Co web umí
 
 - úvodní stránku s velkou fotkou, aktualitami a nejbližší akcí,
@@ -24,6 +30,7 @@ Web je **čistě statický**: jen HTML, CSS a trochu JavaScriptu. Nemá databáz
 index.html, aktuality.html, akce.html, galerie.html,
 historie.html, mista.html, kontakt.html   – stránky
 PRIRUCKA.md                                 – zápis, jak web vznikal (do příručky vibecodingu)
+Vibecoding-pro-zacatecniky.pdf              – příručka ke stažení
 favicon.svg                                 – ikonka v záložce
 assets/css/style.css                        – vzhled (barvy, písmo, tmavý režim)
 assets/js/main.js                           – menu, tmavý režim, kalendář
