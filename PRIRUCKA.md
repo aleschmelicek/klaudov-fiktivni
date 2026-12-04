@@ -68,7 +68,8 @@ Na každé stránce je nahoře pruh „Smyšlená ves – ukázkový web vytvoř
 - zmenšila fotky a převedla je do WebP (web se rychle načte i na datech) a z úvodní fotky vyřízla náhled pro Facebook,
 - stáhla písma a uložila je přímo k webu,
 - web si „vyfotila“ v telefonu i na počítači, ve světlém i tmavém režimu, našla chybu (na úvodu se místo jedné akce ukazovaly všechny) a opravila ji,
-- zapsala README s postupem.
+- zapsala README s postupem,
+- před sdílením na Facebooku si všimla, že náhled odkazu by nemusel ukázat fotku (obrázek byl zadaný jen jako cesta uvnitř webu), a opravila to na celou adresu.
 
 ## 6. Části 2 a 3
 
@@ -80,7 +81,30 @@ Na každé stránce je nahoře pruh „Smyšlená ves – ukázkový web vytvoř
 
 U plánku si Claude na simulovaném mobilu všiml, že čísla na plánku jsou na ťuknutí prstem moc malá, a na mobilu je zvětšil. To je přesně věc, kterou by člověk zjistil až v telefonu.
 
-## 7. Zápis do deníku – co je hotové a co by šlo dál
+## 7. Dolaďování druhý den ráno
+
+Druhý den jsem web proklikal na dalších zařízeních a dal Claudovi zpětnou vazbu – většinou jen screenshotem a jednou větou.
+
+| Krok | Co se dělo | Čas |
+|---|---|---|
+| Kredity | Do patičky „Vytvořeno pomocí: Claude Opus 5.5 – kód · Google Gemini – ilustrační fotografie“ | ~3 min |
+| Full HD | Fotka v galerii useknutá na menším monitoru – viz zádrhele výše | ~3 min |
+| Náhled na Facebook | Plná adresa obrázku, aby se u odkazu ukázala fotka návsi | ~2 min |
+| Galerie na mobilu | Celá obrazovka, přiblížení dvěma prsty, listování prstem, stažení dolů | ~6 min |
+| **Celkem** | | **~15 min čisté práce** (s mým testováním a kávou asi 35 min) |
+
+> **Tip:** Než odkaz sdílíš na Facebooku, vlož ho do [Facebook Sharing Debuggeru](https://developers.facebook.com/tools/debug/). Uvidíš, jak bude náhled vypadat, a tlačítkem **Scrape Again** donutíš Facebook načíst novou verzi.
+
+## 8. Jak s AI mluvit, aby to šlo rychle
+
+Co se během projektu osvědčilo:
+- **Screenshot + jedna věta** („Mobil nedobré, úprav. Fullscreen, dva prsty, listování…“) stačí. AI z obrázku pozná víc, než bych popsal.
+- **Říct, kde a na čem** to nefunguje: „Chrome, Full HD“ nebo „Pixel na šířku“. Stejný web se na každém zařízení chová trochu jinak.
+- **Potvrdit, když to funguje** („v pořádku na obou monitorech“). AI pak ví, že může jít dál, a ověření se zapíše.
+- **Opravit, když AI něco domýšlí.** Claude si u jedné chyby domyslel, že mám ve Windows zvětšení 125 %. Opravil jsem to a do příručky šlo jen to, co opravdu víme.
+- **Vědět, kdy přestat.** „Tohle jako ukázka bohatě stačí.“ Vylepšovat se dá donekonečna – ukázka má ukázat princip, ne být dokonalá.
+
+## 9. Zápis do deníku – co je hotové a co by šlo dál
 
 **Hotovo (první verze):**
 - 7 stránek: úvod, aktuality, kalendář akcí, galerie, historie, místa a plánek, kontakt,
@@ -90,7 +114,7 @@ U plánku si Claude na simulovaném mobilu všiml, že čísla na plánku jsou n
 
 **Co by šlo dál:**
 - **Aktuality a akce v jednom souboru** (třeba tabulka nebo JSON), aby je šlo přidávat bez sahání do HTML,
-- **vlastní doména**, např. `klaudov.aplikacedokapsy.cz`,
+- **vlastní doména** (např. `klaudov.mojedomena.cz`) místo adresy na github.io,
 - **stránka 404** ve stylu vsi („Tady v Klaudově nic není, vraťte se na náves“),
 - **anglická verze** pro ukázku, jak AI zvládá překlad celého webu,
 - **kontrola přístupnosti a rychlosti** (Lighthouse v Chrome) a zápis výsledků,
@@ -101,17 +125,20 @@ U plánku si Claude na simulovaném mobilu všiml, že čísla na plánku jsou n
 2. Nech AI pracovat po částech a po každé části něco vyzkoušej sám, nejlépe na mobilu.
 3. Účty a přístupy (GitHub, hosting) připrav předem, jinak spolknou čtvrtinu času.
 4. Když změna na webu „nefunguje“, nejdřív vyluč starou kopii v prohlížeči.
+5. Testuj na více zařízeních – mobil na výšku i na šířku, menší i větší monitor.
+6. Chybu ukaž screenshotem. Je to rychlejší a přesnější než popis.
 
-## 8. Závěr
+## 10. Závěr
 
 | | |
 |---|---|
 | Začátek | 3. 12. 2026, 16:05 – první zpráva se zadáním |
 | Web poprvé na internetu | 16:38 |
-| Konec | 16:50 – hotové všechny tři části i zápis |
-| **Celkový čas** | **45 minut** (bez odbočky do Cloudflare asi 40) |
+| První verze hotová | 16:50 – všechny tři části i zápis |
+| Dolaďování | 4. 12. ráno, asi 15 minut čisté práce |
+| **Celkový čas** | **45 minut** první verze (bez odbočky do Cloudflare asi 40) **+ 15 minut** dolaďování |
 | Napsaný kód | 0 řádků – všechno napsal Claude |
-| Moje práce | zadání, výběr názvu, vygenerování 10 fotek, založení GitHubu, 3 kliknutí v nastavení, testování na mobilu |
+| Moje práce | zadání, výběr názvu, vygenerování 10 fotek, založení GitHubu, 3 kliknutí v nastavení, testování na mobilu i monitorech, screenshoty chyb |
 | Náklady | Jde to i za 0 Kč – viz „Jde to zadarmo?“ níže |
 
 ### Jde to zadarmo?
