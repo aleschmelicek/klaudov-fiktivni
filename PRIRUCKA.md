@@ -54,7 +54,7 @@ Cloudflare dnes statické weby nasazuje přes „Workers“. Web byl nasazený, 
 Na webu už byla nová verze, ale telefon si pamatoval starý soubor se skripty (cache) a galerie bez nového skriptu otevírala fotky jen jako obyčejné obrázky. Oprava: Claude za odkazy na styly a skripty přidal číslo verze (`main.js?v=2`). Prohlížeč pak pozná, že jde o nový soubor, a stáhne si ho. Poučení: **když po nahrání změna „nefunguje“, nejdřív obnov stránku a vyluč starou kopii v prohlížeči.**
 
 **Na Full HD monitoru byla fotka v galerii useknutá.**
-Na velkém monitoru 2560×1140 bylo všechno v pořádku, ale na Full HD (kde Windows navíc zvětšuje text na 125 %) se fotka přes celou obrazovku nevešla na výšku a spodek chyběl. Claude pak velikost fotky počítal přímo z výšky okna a vyzkoušel ji na čtyřech velikostech obrazovky. Poučení: **testuj na více zařízeních** – co sedí na jednom monitoru, nemusí sedět na jiném.
+Na velkém monitoru 2560×1440 bylo všechno v pořádku, ale na Full HD (kde Windows navíc zvětšuje text na 125 %) se fotka přes celou obrazovku nevešla na výšku a spodek chyběl. Claude pak velikost fotky počítal přímo z výšky okna a vyzkoušel ji na čtyřech velikostech obrazovky. Poučení: **testuj na více zařízeních** – co sedí na jednom monitoru, nemusí sedět na jiném.
 
 **Ukázka je ukázka.**
 Na každé stránce je nahoře pruh „Smyšlená ves – ukázkový web vytvořený s pomocí AI.“ a v patičce věta, že je všechno vymyšlené. Žádná skutečná jména, adresy ani telefony.
