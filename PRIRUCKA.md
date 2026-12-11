@@ -104,10 +104,32 @@ Co se během projektu osvědčilo:
 - **Opravit, když AI něco domýšlí.** Claude si u jedné chyby domyslel, že mám ve Windows zvětšení 125 %. Opravil jsem to a do příručky šlo jen to, co opravdu víme.
 - **Vědět, kdy přestat.** „Tohle jako ukázka bohatě stačí.“ Vylepšovat se dá donekonečna – ukázka má ukázat princip, ne být dokonalá.
 
+## 8b. Kvíz „Znáte Vysočinu?“ (o pár dní později)
+
+Nápad: „Přidat na web nějakou logickou hříčku nebo kvíz, data z Wikipedie, ať to trošku žije.“ Claude nabídl tři varianty (kvíz o Vysočině, kvíz o Klaudovu, posuvné puzzle z fotek), vybral jsem kvíz o Vysočině – a hned dopsal „víc otázek prosím“.
+
+- Claude si **fakta nejdřív ověřil** – u Českého statistického úřadu, na Wikipedii, ČT24, Kudy z nudy a dalších – a teprve pak napsal **53 otázek** (kraj, příroda, UNESCO, města, osobnosti, energetika a sport).
+- U každé otázky je **krátké vysvětlení a odkaz na zdroj**, takže se dá cokoli zkontrolovat.
+- Otázky jsou **uložené přímo u webu** (soubor `kviz-data.js`), web se tedy na Wikipedii ani jinam za běhu neptá – žádné cizí služby, jak bylo v zadání.
+- Hraje se 10 nebo 20 náhodných otázek, odpovědi se pokaždé zamíchají a prohlížeč si pamatuje rekord.
+- Při kontrole Claude zjistil, že s osmou položkou v menu se na menších monitorech (kolem 900 px) menu zalamuje, a posunul hranici, odkdy se ukazuje celé menu místo tlačítka.
+
+> **Poučení:** I „data z Wikipedie“ je dobré mít ověřená z víc míst a s odkazem. Kvíz s chybnou odpovědí by udělal víc škody než užitku.
+
+## 8c. Návod „Domácí server s AI“
+
+Nápad: „Koukni do deníku serveru – co takhle na Klaudov přidat návod a ukázku odsud? Samozřejmě žádné konkrétní adresy a údaje.“
+
+- Claude prošel můj **Deník serveru** (výběr počítače, chladič, stěhování na nový server, monitoring, zálohy, nápady) a udělal z něj **obecný návod** – bez IP adres, domén, hesel, jmen účtů i obchodů.
+- Na konci běží **živá ukázka Strojovny** – mého monitoringu – se smyšlenými daty. Hodnoty se samy mění a tlačítkem „Simulovat přehřátí“ si každý vyzkouší, jak přijde upozornění a pak „Vyřešeno“.
+- Před nahráním Claude prohledal celý web na adresy, domény a jména a nic nenašel.
+
+> **Poučení:** Deník se vyplácí dvakrát – jednou při práci, podruhé jako hotový materiál na návod pro ostatní.
+
 ## 9. Zápis do deníku – co je hotové a co by šlo dál
 
 **Hotovo (první verze):**
-- 7 stránek: úvod, aktuality, kalendář akcí, galerie, historie, místa a plánek, kontakt,
+- 9 stránek: úvod, aktuality, kalendář akcí, galerie, historie, místa a plánek, kvíz, kontakt a návod Domácí server s AI,
 - tmavý režim, mobil i počítač, písma uložená u webu, žádné cizí služby, cookies ani analytika,
 - 10 fotek z Gemini ve formátu WebP a náhled pro sdílení na Facebooku,
 - web zveřejněný zdarma na GitHub Pages; každou změnu nahrává Claude přímo do repozitáře.

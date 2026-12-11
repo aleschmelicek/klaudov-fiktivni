@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Domácí server s AI | Klaudov</title>
+  <meta name="description" content="Návod z praxe: jak si člověk, který neumí programovat, postavil s AI domácí server. Výběr počítače, bezpečnost, zálohy, zádrhele a živá ukázka monitoringu.">
+  <meta name="theme-color" content="#3e5c43">
+  <meta property="og:title" content="Domácí server s AI | Klaudov">
+  <meta property="og:description" content="Návod z praxe: jak si člověk, který neumí programovat, postavil s AI domácí server. Výběr počítače, bezpečnost, zálohy, zádrhele a živá ukázka monitoringu.">
+  <meta property="og:image" content="https://aleschmelicek.github.io/klaudov-fiktivni/assets/img/og-klaudov.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://aleschmelicek.github.io/klaudov-fiktivni/server.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <script>(function(){var t;try{t=localStorage.getItem("klaudov-theme")}catch(e){}if(!t){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.setAttribute("data-theme",t)})();</script>
+</head>
+<body>
+  <a class="skip" href="#obsah">Přeskočit na obsah</a>
+  <div class="demo-note">Smyšlená ves – ukázkový web vytvořený s pomocí AI.</div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M16 2v4M14 4h4"/><path d="M13 13l3-7 3 7"/><path d="M13 13h6v4"/><path d="M8 30V19l8-6 8 6v11z"/><path d="M14 30v-5a2 2 0 0 1 4 0v5"/><circle cx="16" cy="19.5" r="1.4"/><path d="M3 30h26"/></svg>Klaudov</a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Přepnout tmavý režim"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <nav class="main-nav" id="menu" aria-label="Hlavní menu">
+        <ul>
+          <li><a href="index.html">Úvod</a></li>
+          <li><a href="aktuality.html">Aktuality</a></li>
+          <li><a href="akce.html">Kalendář akcí</a></li>
+          <li><a href="galerie.html">Galerie</a></li>
+          <li><a href="historie.html">Historie</a></li>
+          <li><a href="mista.html">Místa a plánek</a></li>
+          <li><a href="kviz.html">Kvíz</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah">
+    <div class="wrap page-head">
+      <span class="eyebrow">Návod z praxe</span>
+      <h1>Domácí server s AI</h1>
+      <p>Jak si člověk, který neumí programovat, postavil s pomocí AI vlastní domácí server – a co se cestou pokazilo. Bez konkrétních adres, hesel a jmen, jen to, co se dá převzít.</p>
+    </div>
+
+    <div class="wrap narrow guide">
+      <nav class="toc" aria-label="Obsah návodu">
+        <strong>Obsah</strong>
+        <ol>
+          <li><a href="#proc">Proč vlastní server</a></li>
+          <li><a href="#co-bezi">Co na něm běží</a></li>
+          <li><a href="#pocitac">Jaký počítač</a></li>
+          <li><a href="#postup">Jak se staví</a></li>
+          <li><a href="#bezpecnost">Bezpečnost</a></li>
+          <li><a href="#zalohy">Zálohy a stěhování</a></li>
+          <li><a href="#zadrhele">Zádrhele z praxe</a></li>
+          <li><a href="#denik">Deník serveru</a></li>
+          <li><a href="#ukazka">Živá ukázka: Strojovna</a></li>
+        </ol>
+      </nav>
+
+      <section id="proc">
+        <h2>1. Proč vlastní server</h2>
+        <p>Domácí server je obyčejný počítač, který běží nonstop a dělá věci za vás. Hlavní výhoda: data i služby jsou doma a pod vaší kontrolou.</p>
+        <ul>
+          <li><b>Správce hesel</b> pro celou rodinu – žádná hesla v poznámkách ani v prohlížečích.</li>
+          <li><b>Chytrá domácnost</b> na jednom místě: zásuvky, meteostanice, nízký tarif elektřiny, televize.</li>
+          <li><b>Blokování reklam</b> pro všechna zařízení v síti najednou.</li>
+          <li><b>Vlastní přehledy</b> a hračky na míru, které si s AI napíšete sami.</li>
+        </ul>
+      </section>
+
+      <section id="co-bezi">
+        <h2>2. Co na něm běží</h2>
+        <p>Každá služba běží odděleně v Dockeru jako samostatný „balíček“ (stack). Když se jedna rozbije, ostatní jedou dál.</p>
+        <div class="table-wrap">
+          <table class="info-table">
+            <thead><tr><th>Služba</th><th>K čemu</th><th>Tip</th></tr></thead>
+            <tbody>
+              <tr><td>Home Assistant</td><td>chytrá domácnost</td><td>začněte jednou zásuvkou, pak přidávejte</td></tr>
+              <tr><td>Pi-hole</td><td>blokování reklam v celé síti</td><td>potřebuje port 53, viz zádrhele</td></tr>
+              <tr><td>Vaultwarden</td><td>správce hesel (aplikace Bitwarden)</td><td>jen z domácí sítě, nikdy volně na internet</td></tr>
+              <tr><td>Homepage</td><td>rozcestník se všemi službami</td><td>lehký, stačí jeden soubor s nastavením</td></tr>
+              <tr><td>Strojovna</td><td>vlastní monitoring serveru</td><td>napsaný s AI na míru – <a href="#ukazka">ukázka dole</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="pocitac">
+        <h2>3. Jaký počítač</h2>
+        <p><b>Repasovaný kancelářský počítač stačí.</b> Nový server stál kolem 7 500 Kč: Intel i5 8. generace, 16 GB RAM, SSD a místo pro dva velké disky. Předtím sloužil malý počítač se slabým procesorem – na začátek dobrý, ale náročnější úlohy ho vytížily na 100 %.</p>
+        <ul>
+          <li><b>Hlídejte chlazení.</b> Procesor nového kousku měl hned po koupi 98 °C. Nový chladič za zhruba 500 Kč srazil teplotu při plné zátěži na 85 °C a dlouhodobě na 69 °C.</li>
+          <li><b>Místo pro disky:</b> pozice pro 3,5" disky a volné SATA porty se hodí na data a zálohy.</li>
+          <li><b>Kam s ním:</b> raději do obytné místnosti než na půdu – v zimě mráz, v létě horko, obojí disky nemají rády.</li>
+          <li><b>Před nasazením otestujte</b> paměť a zdraví disků (SMART). Ušetří to pozdější překvapení.</li>
+        </ul>
+      </section>
+
+      <section id="postup">
+        <h2>4. Jak se staví</h2>
+        <ol class="steps-list">
+          <li><b>Systém:</b> Ubuntu Server s pevnou adresou v domácí síti a přístupem přes SSH. Bez grafického prostředí – šetří výkon.</li>
+          <li><b>Docker:</b> jedna instalace, pak už se jen přidávají stacky.</li>
+          <li><b>Každá služba = vlastní složka</b> se souborem <code>compose.yml</code>. AI ho napíše, vy zkopírujete a spustíte <code>docker compose up -d</code>.</li>
+          <li><b>Po malých krocích:</b> jedna služba, vyzkoušet, teprve pak další. Když něco nejde, pošlete AI výpis z <code>docker logs</code>.</li>
+          <li><b>Zapisujte do deníku</b> – co běží, co jste rozhodli, co je na řadě (viz níže).</li>
+        </ol>
+        <p class="hint">Neumíte příkazovou řádku? Nevadí. AI napíše přesné příkazy krok za krokem a vysvětlí, co dělají. Kopírovat a vkládat se naučí každý.</p>
+      </section>
+
+      <section id="bezpecnost">
+        <h2>5. Bezpečnost</h2>
+        <ul>
+          <li><b>Nic ven bez zámku.</b> Většina služeb je jen v domácí síti. Zvenku buď přes VPN v routeru, nebo přes tunel s přihlášením – a jen ta jedna stránka, kterou opravdu potřebujete.</li>
+          <li><b>Hesla jen do souboru <code>.env</code></b> s právy jen pro vás (<code>chmod 600</code>). Nikdy do kódu, na GitHub ani do konverzace s AI.</li>
+          <li><b>Co nejmenší oprávnění.</b> Monitoring čte data z routeru přes uživatele, který smí jen číst.</li>
+          <li><b>Pravidelné aktualizace</b> systému i kontejnerů – a po nich krátká kontrola, že vše běží.</li>
+        </ul>
+      </section>
+
+      <section id="zalohy">
+        <h2>6. Zálohy a stěhování</h2>
+        <ul>
+          <li><b>Jeden zálohovací skript</b> zabalí všechny stacky i nastavení Dockeru. Velké mezipaměti vynechá – dají se kdykoli stáhnout znovu.</li>
+          <li><b>Pravidlo dvou míst:</b> záloha nesmí ležet jen na serveru. Kopie na druhý disk a čas od času na „železnou zálohu“ – starý disk ze šuplíku uložený mimo dům.</li>
+          <li><b>Stěhování je nejlepší test zálohy.</b> Při přechodu na nový server se domovská složka přenesla přes <code>rsync</code> a za jeden den běželo 22 z 22 kontejnerů. Starý server zůstal vypnutý jako rezerva.</li>
+        </ul>
+      </section>
+
+      <section id="zadrhele">
+        <h2>7. Zádrhele z praxe</h2>
+        <div class="table-wrap">
+          <table class="info-table">
+            <thead><tr><th>Co se stalo</th><th>Co pomohlo</th></tr></thead>
+            <tbody>
+              <tr><td>Procesor nového serveru měl 98 °C.</td><td>Výměna chladiče: pod zátěží max. 85 °C, běžně 69 °C.</td></tr>
+              <tr><td>Kontejnery přes mobilní internet (LTE) občas „nenašly“ adresy na internetu.</td><td>Docker se ptá na adresy domácího routeru, ne veřejného serveru.</td></tr>
+              <tr><td>Pi-hole nešel spustit – port 53 byl obsazený.</td><td>Vypnout v Ubuntu vestavěný DNS stub.</td></tr>
+              <tr><td>Služba po restartu jiného kontejneru hlásila chybu 502.</td><td>Kontejnery mění vnitřní adresy – odkazovat se na jejich jména, ne na čísla.</td></tr>
+              <tr><td>Počítač po vypnutí ze zásuvky hlásí chybějící ventilátor a nenaběhne.</td><td>Řeší se nastavením ventilátoru v BIOSu (zatím na seznamu úkolů).</td></tr>
+              <tr><td>Náročné indexování zahltilo slabý procesor na 100 %.</td><td>Silnější repasovaný počítač – a vědět, co starý stroj zvládne.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="denik">
+        <h2>8. Deník serveru</h2>
+        <p>Nejdůležitější „nástroj“ ze všech. AI si konverzace nepamatuje a vy po měsíci taky ne. Deník má tři části:</p>
+        <div class="journal">
+          <div><h3>Máme hotovo</h3><p>Co běží, na čem, s jakým nastavením. Hardware, jeho stav, datum poslední aktualizace.</p></div>
+          <div><h3>Bude</h3><p>Zaškrtávací seznam úkolů. Připravené postupy, které čekají na volnou chvíli.</p></div>
+          <div><h3>Někdy možná</h3><p>Nápady: vlastní fotky místo cloudu, naskenované dokumenty s vyhledáváním, záložní zdroj, lokální hlasový asistent.</p></div>
+        </div>
+        <p class="hint">Na konci každé práce stačí napsat AI „zapiš do deníku“. Do nové konverzace pak deník vložíte a AI hned ví, kde jste skončili.</p>
+      </section>
+
+      <section id="ukazka">
+        <h2>9. Živá ukázka: Strojovna</h2>
+        <p>Strojovna je vlastní monitoring serveru napsaný s AI: na mobilu čtyři dlaždice, a když se něco děje, přijde upozornění. Tady běží její <b>ukázka se smyšlenými daty</b> – hodnoty se mění samy a tlačítkem si můžete vyzkoušet, co se stane, když se server přehřeje.</p>
+      </section>
+    </div>
+
+    <div class="wrap">
+      <div class="strojovna" id="strojovna" aria-label="Ukázka monitoringu Strojovna se smyšlenými daty">
+        <div class="sj-head">
+          <div class="sj-title"><span class="sj-dot" data-sj-dot></span> Strojovna <span class="sj-demo">UKÁZKA · smyšlená data</span></div>
+          <div class="sj-time" data-sj-time>–</div>
+        </div>
+        <div class="sj-grid">
+          <section class="sj-tile sj-status" data-sj-status>
+            <h3>Stav</h3>
+            <p class="sj-big" data-sj-state>Vše v pořádku</p>
+            <ul class="sj-alerts" data-sj-alerts></ul>
+          </section>
+          <section class="sj-tile">
+            <h3>Server</h3>
+            <div class="sj-row"><span>Teplota CPU</span><b data-sj-temp>–</b></div>
+            <div class="sj-meter"><span data-sj-temp-bar></span></div>
+            <div class="sj-row"><span>Vytížení CPU</span><b data-sj-cpu>–</b></div>
+            <div class="sj-row"><span>Paměť</span><b data-sj-ram>–</b></div>
+            <svg class="sj-spark" viewBox="0 0 240 48" preserveAspectRatio="none" aria-label="Teplota za posledních 24 hodin"><polyline data-sj-spark points=""/></svg>
+            <p class="sj-note">Teplota za 24 h</p>
+          </section>
+          <section class="sj-tile">
+            <h3>Internet</h3>
+            <div class="sj-row"><span>Signál LTE</span><b data-sj-lte>–</b></div>
+            <div class="sj-bars" data-sj-bars><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="sj-row"><span>Stahování</span><b data-sj-down>–</b></div>
+            <div class="sj-row"><span>Odezva</span><b data-sj-ping>–</b></div>
+          </section>
+          <section class="sj-tile">
+            <h3>Služby a záloha</h3>
+            <div class="sj-row"><span>Kontejnery</span><b data-sj-cont>18 / 18</b></div>
+            <div class="sj-row"><span>Pi-hole dnes blokoval</span><b data-sj-ads>–</b></div>
+            <div class="sj-row"><span>Poslední záloha</span><b>před 2 dny</b></div>
+            <div class="sj-row"><span>Běží bez restartu</span><b data-sj-up>–</b></div>
+          </section>
+        </div>
+        <div class="sj-actions">
+          <button class="btn" type="button" data-sj-heat>Simulovat přehřátí</button>
+          <span class="sj-hint" data-sj-hint>Teplota začne stoupat – sledujte dlaždici Stav.</span>
+        </div>
+        <div class="sj-toast" data-sj-toast role="status" hidden>
+          <b>Strojovna</b><span data-sj-toast-text></span>
+        </div>
+      </div>
+      <p class="note">Ukázka neběží na žádném skutečném serveru – všechna čísla si vymýšlí prohlížeč. Skutečná Strojovna posílá upozornění na mobil a z internetu je dostupná jen po přihlášení.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <strong>Klaudov</strong>
+        <p>Smyšlená ves na Vysočině. Ukázkový web vytvořený s pomocí AI, 2026.</p>
+        <p>Všechna jména, místa, události i fotografie jsou vymyšlené.</p>
+        <p class="credits">Připravil <strong>Aleš Chmelíček</strong> s pomocí AI: <strong>Claude Opus 5.5</strong> – kód · <strong>Google Gemini</strong> – ilustrační fotografie</p>
+      </div>
+      <nav class="footer-nav" aria-label="Odkazy v patičce">
+        <ul>
+            <li><a href="index.html">Úvod</a></li>
+            <li><a href="aktuality.html">Aktuality</a></li>
+            <li><a href="akce.html">Kalendář akcí</a></li>
+            <li><a href="galerie.html">Galerie</a></li>
+            <li><a href="historie.html">Historie</a></li>
+            <li><a href="mista.html">Místa a plánek</a></li>
+            <li><a href="kviz.html">Kvíz</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+            <li><a href="server.html">Domácí server s AI</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=7" defer></script>
+  <script src="assets/js/strojovna-demo.js?v=7" defer></script>
+</body>
+</html>

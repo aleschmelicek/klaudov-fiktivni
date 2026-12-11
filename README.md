@@ -6,7 +6,7 @@
 
 ## 📄 Příručka ke stažení
 
-**[Vibecoding pro začátečníky (PDF, 5 stran)](Vibecoding-pro-zacatecniky.pdf)** – jak si s AI udělat vlastní aplikaci nebo web, i když neumíš programovat. Obsahuje šablonu prvního zadání, dobré návyky, postup pro web, co otestovat a na poslední straně tuhle ukázku: web vesnice za 45 minut.
+**[Vibecoding pro začátečníky (PDF, 6 stran)](Vibecoding-pro-zacatecniky.pdf)** – jak si s AI udělat vlastní aplikaci nebo web, i když neumíš programovat. Obsahuje šablonu prvního zadání, dobré návyky, postup pro web, co otestovat, ukázku „web vesnice za 45 minut“ a návod k domácímu serveru s AI.
 
 Podrobný zápis, jak Klaudov vznikal, je v [PRIRUCKA.md](PRIRUCKA.md).
 
@@ -21,6 +21,8 @@ Podrobný zápis, jak Klaudov vznikal, je v [PRIRUCKA.md](PRIRUCKA.md).
 
 - kreslený plánek vsi (SVG, žádná skutečná mapa) se 6 rozklikávacími místy,
 - ukázkový kontaktní formulář, který nic neodesílá – jen poděkuje a řekne, že jde o demo.
+- **návod „Domácí server s AI“** – zkušenosti z praxe (výběr počítače, bezpečnost, zálohy, zádrhele, deník serveru) a živá ukázka monitoringu Strojovna se smyšlenými daty,
+- **kvíz „Znáte Vysočinu?“** – přes 50 otázek o skutečné Vysočině (fakta ověřená u ČSÚ, na Wikipedii a dalších zdrojích, u každé otázky odkaz), losuje 10 nebo 20 otázek, míchá odpovědi a pamatuje si rekord.
 
 Web je **čistě statický**: jen HTML, CSS a trochu JavaScriptu. Nemá databázi, přihlašování, cookies ani analytiku a nevolá žádné cizí služby. Písma jsou uložená přímo u webu.
 
@@ -28,12 +30,15 @@ Web je **čistě statický**: jen HTML, CSS a trochu JavaScriptu. Nemá databáz
 
 ```
 index.html, aktuality.html, akce.html, galerie.html,
-historie.html, mista.html, kontakt.html   – stránky
+historie.html, mista.html, kviz.html, server.html,
+kontakt.html                                – stránky
 PRIRUCKA.md                                 – zápis, jak web vznikal (do příručky vibecodingu)
 Vibecoding-pro-zacatecniky.pdf              – příručka ke stažení
 favicon.svg                                 – ikonka v záložce
 assets/css/style.css                        – vzhled (barvy, písmo, tmavý režim)
-assets/js/main.js                           – menu, tmavý režim, kalendář
+assets/js/main.js                           – menu, tmavý režim, kalendář, galerie, plánek
+assets/js/kviz.js, kviz-data.js             – kvíz a jeho otázky (nové otázky se přidávají do kviz-data.js)
+assets/js/strojovna-demo.js                 – živá ukázka monitoringu (jen smyšlená data)
 assets/fonts/                               – písma Lora a Source Sans 3 (licence OFL)
 assets/img/                                 – fotky ve formátu WebP
 ```
