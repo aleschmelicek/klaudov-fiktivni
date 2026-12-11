@@ -55,7 +55,7 @@ def page(fname, title, desc, body, wide_header=False, scripts=""):
   <meta property="og:type" content="website">
   <meta property="og:locale" content="cs_CZ">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
   {THEME_JS}
 </head>
 <body>
@@ -95,7 +95,7 @@ def page(fname, title, desc, body, wide_header=False, scripts=""):
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=8" defer></script>{scripts}
+  <script src="assets/js/main.js?v=9" defer></script>{scripts}
 </body>
 </html>
 '''
@@ -588,7 +588,7 @@ page("kviz.html", "Kvíz: Znáte Vysočinu?", "Kvíz o skutečné Vysočině –
         </section>
       </div>
       <p class="note">Fakta jsme ověřili v prosinci 2026 u Českého statistického úřadu, na Wikipedii a v dalších uvedených zdrojích. Kdyby se něco změnilo, berte to s rezervou.</p>
-    </div>''', scripts='\n  <script src="assets/js/kviz-data.js?v=8" defer></script>\n  <script src="assets/js/kviz.js?v=8" defer></script>')
+    </div>''', scripts='\n  <script src="assets/js/kviz-data.js?v=9" defer></script>\n  <script src="assets/js/kviz.js?v=9" defer></script>')
 
 
 # ================= DOMACI SERVER S AI =================
@@ -646,7 +646,7 @@ SERVER_BODY = '''    <div class="wrap page-head">
         <h2>3. Jaký počítač</h2>
         <p><b>Repasovaný kancelářský počítač stačí.</b> Nový server stál kolem 7 500 Kč: Intel i5 8. generace, 16 GB RAM, SSD a místo pro dva velké disky. Předtím sloužil malý počítač se slabým procesorem – na začátek dobrý, ale náročnější úlohy ho vytížily na 100 %.</p>
         <ul>
-          <li><b>Hlídejte chlazení.</b> Procesor nového kousku měl hned po koupi 98 °C. Nový chladič za zhruba 500 Kč srazil teplotu při plné zátěži na 85 °C a dlouhodobě na 69 °C.</li>
+          <li><b>Hlídejte chlazení.</b> Procesor nového kousku měl hned po koupi 98 °C. Nový chladič za zhruba 500 Kč to vyřešil: v klidu kolem 30 °C, po dvou minutách plné zátěže všech jader 74 °C a minutu po ní zase pod 50 °C.</li>
           <li><b>Místo pro disky:</b> pozice pro 3,5" disky a volné SATA porty se hodí na data a zálohy.</li>
           <li><b>Kam s ním:</b> raději do obytné místnosti než na půdu – v zimě mráz, v létě horko, obojí disky nemají rády.</li>
           <li><b>Před nasazením otestujte</b> paměť a zdraví disků (SMART). Ušetří to pozdější překvapení.</li>
@@ -690,7 +690,7 @@ SERVER_BODY = '''    <div class="wrap page-head">
           <table class="info-table">
             <thead><tr><th>Co se stalo</th><th>Co pomohlo</th></tr></thead>
             <tbody>
-              <tr><td>Procesor nového serveru měl 98 °C.</td><td>Výměna chladiče: pod zátěží max. 85 °C, běžně 69 °C.</td></tr>
+              <tr><td>Procesor nového serveru měl 98 °C.</td><td>Výměna chladiče: v klidu kolem 30 °C, při plné zátěži 74 °C.</td></tr>
               <tr><td>Kontejnery přes mobilní internet (LTE) občas „nenašly“ adresy na internetu.</td><td>Docker se ptá na adresy domácího routeru, ne veřejného serveru.</td></tr>
               <tr><td>Pi-hole nešel spustit – port 53 byl obsazený.</td><td>Vypnout v Ubuntu vestavěný DNS stub.</td></tr>
               <tr><td>Služba po restartu jiného kontejneru hlásila chybu 502.</td><td>Kontejnery mění vnitřní adresy – odkazovat se na jejich jména, ne na čísla.</td></tr>
@@ -767,6 +767,6 @@ SERVER_BODY = '''    <div class="wrap page-head">
 
 page("server.html", "Domácí server s AI",
      "Návod z praxe: jak si člověk, který neumí programovat, postavil s AI domácí server. Výběr počítače, bezpečnost, zálohy, zádrhele a živá ukázka monitoringu.",
-     SERVER_BODY, scripts='\n  <script src="assets/js/strojovna-demo.js?v=8" defer></script>')
+     SERVER_BODY, scripts='\n  <script src="assets/js/strojovna-demo.js?v=9" defer></script>')
 
 print("hotovo")

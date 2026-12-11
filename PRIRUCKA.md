@@ -123,8 +123,9 @@ Nápad: „Koukni do deníku serveru – co takhle na Klaudov přidat návod a u
 - Claude prošel můj **Deník serveru** (výběr počítače, chladič, stěhování na nový server, monitoring, zálohy, nápady) a udělal z něj **obecný návod** – bez IP adres, domén, hesel, jmen účtů i obchodů.
 - Na konci běží **živá ukázka Strojovny** – mého monitoringu – se smyšlenými daty. Hodnoty se samy mění a tlačítkem „Simulovat přehřátí“ si každý vyzkouší, jak přijde upozornění a pak „Vyřešeno“.
 - Před nahráním Claude prohledal celý web na adresy, domény a jména a nic nenašel.
+- **Čísla jsem si nakonec přeměřil.** Teploty v návodu („běžně 69 °C“) neseděly. AI mi dala příkaz na měření, ale ten četl **špatné čidlo** – čipovou sadu na desce (55 °C) místo procesoru. Až výpis všech čidel ukázal pravdu: procesor v klidu kolem 30 °C, po dvou minutách plné zátěže 74 °C. Opraveno v návodu, v PDF i v ukázce Strojovny.
 
-> **Poučení:** Deník se vyplácí dvakrát – jednou při práci, podruhé jako hotový materiál na návod pro ostatní.
+> **Poučení:** Deník se vyplácí dvakrát – jednou při práci, podruhé jako hotový materiál na návod pro ostatní. A čísla z deníku si před zveřejněním ověř – i ta, která ti změřila AI.
 
 ## 8d. Druhý názor: Klaudov hodnotí dvě jiné AI
 
