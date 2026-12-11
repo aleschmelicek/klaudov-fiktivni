@@ -126,6 +126,51 @@ Nápad: „Koukni do deníku serveru – co takhle na Klaudov přidat návod a u
 
 > **Poučení:** Deník se vyplácí dvakrát – jednou při práci, podruhé jako hotový materiál na návod pro ostatní.
 
+## 8d. Druhý názor: Klaudov hodnotí dvě jiné AI
+
+Kolegové nechali web rozebrat dvě jiné AI se stejným zadáním: „Rozeber to – jak to autor pojal, zásadní a hrubé chyby, pochopí to i laik?“ Výsledek je sám o sobě poučení.
+
+- **První AI si to vymyslela.** Psala o databázi, cloudových službách, SMS bráně a stahování hlášení rozhlasu. Nic z toho v Klaudovu není, je to čistě statický web. Sama přiznala, že kód neviděla, a přesto ho sebejistě hodnotila.
+- **Druhá AI opravdu četla kód** a její výhrady seděly. Kvíz poznával správnou odpověď jen podle toho, že je v seznamu první. Kontrolu dělala hlavně AI sama na sobě. Přístupnost (čitelnost pro slabozraké a čtečky obrazovky) nikdo neověřil. Generátor stránek chyběl v repozitáři.
+
+**Co jsem podle toho opravil:**
+- Každá otázka kvízu má teď správnou odpověď napsanou zvlášť. Otázku s chybou kvíz vynechá a napíše varování do konzole prohlížeče (F12).
+- Claude prošel všech 9 stránek nástrojem **axe** na přístupnost: ztmavil okrový text, aby byl čitelný, srovnal pořadí nadpisů a upravil plánek pro čtečky obrazovky. Teď bez nálezů ve světlém i tmavém režimu.
+- Do repozitáře přibyl generátor `nastroje/build.py`, ze kterého všechny stránky vznikají.
+
+> **Poučení:** I hodnocení od AI je potřeba ověřit. Jedna četla kód, druhá jen hádala – a obě zněly stejně přesvědčivě.
+
+## 8e. Jak poznat, že to opravdu funguje
+
+Web, který hezky vypadá, ještě nemusí fungovat. AI navíc kontroluje hlavně sama sebe, a co přehlédla při psaní, často přehlédne i při kontrole. Proto to hlavní testuješ ty.
+
+**Pár pojmů, ať se v tom vyznáš:**
+- **HTML** je obsah stránky (texty, nadpisy, obrázky), **CSS** vzhled (barvy, písma, rozložení) a **JavaScript** chování (galerie, kvíz, formulář).
+- **Repozitář** je složka projektu na GitHubu, i s celou historií. **Commit** je jedna uložená změna s popisem – jako zápis do deníku.
+
+**Kontrolní seznam po každé změně:**
+1. **Proklikej všechno sám** – každé tlačítko, odkaz, formulář, galerii. Nestačí, že tam je, musí dělat, co má.
+2. **Zkus to jinde** – mobil na výšku i na šířku, jiný prohlížeč, tmavý režim.
+3. **Otevři konzoli** (F12 → Console). Červené řádky znamenají chybu – pošli screenshot AI.
+4. **Ověř fakta** – data, čísla a jména v textu. AI umí napsat nesmysl velmi věrohodně.
+5. **Nech to zkontrolovat druhou AI**, nejlépe s odkazem na kód. Co najde, ale taky ověř (viz 8d).
+6. **Nech AI spustit kontrolu přístupnosti** (axe nebo Lighthouse v Chrome: F12 → Lighthouse).
+
+**Když něco rozbije a nevíš co:** GitHub si pamatuje každou verzi. V repozitáři otevři **Commits**, najdi poslední verzi, která fungovala, a řekni AI: „Vrať web do stavu z commitu …“ Nebo si starý soubor stáhneš a nahraješ zpátky sám.
+
+**Oprávnění pro AI:** aplikaci Claude na GitHubu povol **jen jeden konkrétní repozitář**, ne všechny. Hesla, klíče a přístupové údaje nikdy nepatří do repozitáře – veřejný repozitář vidí celý svět.
+
+**Ukázka není ostrý provoz.** Klaudov je ukázka: formulář nic neodesílá, Strojovna ukazuje smyšlená čísla. Skutečný web obce nebo firmy potřebuje víc – opravdové odesílání zpráv, zálohy, někoho, kdo ho bude udržovat, a ideálně kontrolu od člověka, který kódu rozumí.
+
+## 8f. Když AI nemůže nahrávat
+
+Jednoho dne GitHub začal Claudovi odmítat nahrávání, přestože všechna oprávnění byla správně. Nejspíš si konverzace držela staré přístupy. Řešení bylo jednoduché: Claude poslal soubory a já je nahrál sám přes **Add file → Upload files**.
+
+- **Na počítači** stačí rozbalit ZIP a přetáhnout celý obsah složky do okna prohlížeče – složky se nahrají i se strukturou.
+- **Na mobilu** to nedoporučuju: ZIP nerozbalíš a soubory do podsložek musíš nahrávat po jednom.
+
+> **Poučení:** Když AI nedosáhne, nahraješ to sám za tři minuty. Nic se tím nerozbije.
+
 ## 9. Zápis do deníku – co je hotové a co by šlo dál
 
 **Hotovo (první verze):**
@@ -139,7 +184,7 @@ Nápad: „Koukni do deníku serveru – co takhle na Klaudov přidat návod a u
 - **vlastní doména** (např. `klaudov.mojedomena.cz`) místo adresy na github.io,
 - **stránka 404** ve stylu vsi („Tady v Klaudově nic není, vraťte se na náves“),
 - **anglická verze** pro ukázku, jak AI zvládá překlad celého webu,
-- **kontrola přístupnosti a rychlosti** (Lighthouse v Chrome) a zápis výsledků,
+- **kontrola rychlosti** (Lighthouse v Chrome) a zápis výsledků – přístupnost je už prověřená (viz 8d),
 - **skutečný formulář** přes službu typu Formspree – až u opravdového webu, ne u ukázky.
 
 **Hlavní poučení pro příručku:**
@@ -149,6 +194,7 @@ Nápad: „Koukni do deníku serveru – co takhle na Klaudov přidat návod a u
 4. Když změna na webu „nefunguje“, nejdřív vyluč starou kopii v prohlížeči.
 5. Testuj na více zařízeních – mobil na výšku i na šířku, menší i větší monitor.
 6. Chybu ukaž screenshotem. Je to rychlejší a přesnější než popis.
+7. Nevěř tomu, že to funguje, jen proto, že to hezky vypadá – ani když to tvrdí AI (viz 8e).
 
 ## 10. Závěr
 
@@ -174,6 +220,8 @@ V praxi to znamená:
 Pro první pokus klidně začni zdarma. Předplatné dává smysl, až tě to chytne.
 
 Za 45 minut vznikl web, který by dřív znamenal objednávku u webaře. Neumím programovat a nemusel jsem. Musel jsem ale vědět, **co chci**, říct to najednou, **kontrolovat výsledek** po každém kroku a připravit účty, kam AI sama nedosáhne. To je podle mě jádro vibecodingu.
+
+A ještě jedna věc, kterou mi připomněla „konkurenční“ AI: vibecoding snižuje laťku pro vstup, ale **odpovědnost za výsledek nesnímá**. Kód psala AI, ale za web ručím já.
 
 ---
 

@@ -44,7 +44,7 @@
   --accent: #3e5c43;      /* lesní zelená */
   --accent-soft: #e1e9dc;
   --roof: #9a4a31;        /* pálená taška */
-  --ochre: #a77a35;       /* okrová omítka */
+  --ochre: #7f5a1f;       /* okrová omítka (tmavší kvůli čitelnosti) */
   --shadow: 0 1px 2px rgba(36, 39, 31, .06), 0 6px 20px rgba(36, 39, 31, .06);
   --m-bg: #e4e6cf; --m-forest: #9fb48f; --m-tree: #84a074; --m-field: #e6d6a4; --m-field-2: #ddd09a;
   --m-furrow: #cdb978; --m-river: #8fb6c4; --m-road: #fbf8f0; --m-green: #cfdcb4; --m-wall: #f8f5ee;
@@ -301,8 +301,8 @@ p { margin: 0 0 1em; }
 }
 .event-date .d { display: block; font-family: var(--font-head); font-size: 1.7rem; }
 .event-date .m { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
-.event-date .y { display: block; font-size: .75rem; font-weight: 500; opacity: .8; margin-top: .2rem; }
-.event h3 { margin-bottom: .2em; }
+.event-date .y { display: block; font-size: .75rem; font-weight: 500; margin-top: .2rem; }
+.event h2, .event h3 { font-size: 1.25rem; margin-bottom: .2em; }
 .event .where { font-size: .95rem; color: var(--text-soft); margin-bottom: .4em; }
 .event p:last-child { margin-bottom: 0; }
 .event.is-past { opacity: .6; }

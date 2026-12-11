@@ -2,7 +2,24 @@
    počítá body a pamatuje si nejlepší výsledek v tomto prohlížeči. */
 (function () {
   "use strict";
-  var all = window.KVIZ_OTAZKY || [];
+  /* Kontrola dat: otázku s chybou vynecháme a napíšeme proč do konzole (F12). */
+  function problem(item) {
+    if (!item || typeof item.q !== "string" || !item.q.trim()) return "chybí text otázky";
+    if (!Array.isArray(item.a) || item.a.length !== 4) return "nemá přesně 4 možnosti";
+    for (var i = 0; i < item.a.length; i++) {
+      if (typeof item.a[i] !== "string" || !item.a[i].trim()) return "některá možnost je prázdná";
+      if (item.a.indexOf(item.a[i]) !== i) return "dvě možnosti jsou stejné";
+    }
+    if (typeof item.ok !== "string") return "chybí správná odpověď (ok)";
+    if (item.a.indexOf(item.ok) === -1) return "správná odpověď (ok) není mezi možnostmi";
+    if (!item.info) return "chybí vysvětlení (info)";
+    return "";
+  }
+  var all = (window.KVIZ_OTAZKY || []).filter(function (item, n) {
+    var p = problem(item);
+    if (p && window.console) console.warn("Kvíz: otázka č. " + (n + 1) + " vynechána – " + p + ".", item);
+    return !p;
+  });
   var root = document.getElementById("kviz");
   if (!root || !all.length) return;
 
@@ -64,7 +81,7 @@
 
     var box = $("[data-answers]");
     box.innerHTML = "";
-    shuffle(item.a.map(function (text, i) { return { text: text, correct: i === 0 }; }))
+    shuffle(item.a.map(function (text) { return { text: text, correct: text === item.ok }; }))
       .forEach(function (opt, i) {
         var b = document.createElement("button");
         b.type = "button";
